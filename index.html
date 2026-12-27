@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering 2027 — Complete Concept Handbook</title>
+<style>
+:root{--bg:#f4f6fb;--paper:#fff;--ink:#172033;--muted:#5d687c;--line:#dce2ed;--blue:#2457a7;--teal:#087f75;--gold:#d58a16;--soft:#edf3ff;--green:#eaf7f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#101d35;color:white;padding:38px 22px 30px}header .wrap,main{max-width:1100px;margin:auto}
+.kicker{color:#9fc4ff;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:.45rem 0}header p{max-width:780px;color:#d4deef}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{border:1px solid #53627b;border-radius:999px;padding:5px 11px;color:#e9f0fb;font-size:.82rem}
+main{padding:24px 16px 70px}.notice{background:#fff8e8;border:1px solid #f0d79e;border-radius:14px;padding:15px 18px;margin:18px 0 24px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}nav a{background:white;border:1px solid var(--line);border-radius:9px;padding:7px 11px;text-decoration:none;color:var(--blue);font-size:.88rem;font-weight:650}
+h2{font-size:1.65rem;margin:34px 0 12px}h3{font-size:1.13rem;margin:0 0 8px}h4{margin:14px 0 5px}
+p{margin:7px 0 12px}.muted{color:var(--muted)}.small{font-size:.9rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;margin:13px 0;box-shadow:0 2px 8px #17203308}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.topic{border-left:5px solid var(--blue)}.topic:nth-child(3n+2){border-left-color:var(--teal)}.topic:nth-child(3n){border-left-color:var(--gold)}
+.tag{display:inline-block;background:var(--soft);color:#214f91;border-radius:5px;padding:2px 7px;font-size:.76rem;font-weight:750;margin:2px}
+ul{padding-left:22px;margin:7px 0}li{margin:4px 0}
+details{background:white;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:750;background:#fbfcff}
+details .inside{padding:2px 17px 16px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#eef3fb}
+a{color:#2059a6}code{background:#eef1f6;padding:2px 5px;border-radius:4px}
+.checklist label{display:block;padding:7px 0;border-bottom:1px solid #edf0f5}.checklist input{margin-right:9px;transform:scale(1.1)}
+.progress{height:9px;background:#e6eaf1;border-radius:20px;overflow:hidden;margin:8px 0}.bar{height:100%;width:0;background:#16866e;transition:width .2s}
+.callout{background:var(--green);border:1px solid #b9e1cf;border-radius:12px;padding:13px 15px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:var(--muted);font-size:.88rem}
+@media print{body{background:white}header{background:#101d35!important;print-color-adjust:exact}nav{display:none}.card,details{break-inside:avoid}details .inside{display:block}a{color:#111;text-decoration:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">2027 learning reference · concept map + practical checklist</div>
+<h1>AI Engineering<br>Complete Concept Handbook</h1>
+<p>A structured reference covering the concepts visible in your screenshots, plus the Copilot and Claude Code foundations needed to use AI effectively as an engineer. Use it to understand the vocabulary, choose what to learn next, and track practical competence—not to memorise every tool.</p>
+<div class="pills"><span class="pill">LLMs</span><span class="pill">RAG</span><span class="pill">Agents</span><span class="pill">Backend</span><span class="pill">AI system design</span><span class="pill">Evaluation</span><span class="pill">Security</span><span class="pill">Deployment</span><span class="pill">Coding agents</span></div>
+</div></header>
+<main>
+<div class="notice"><b>How to use this handbook:</b> Start with the 10-day foundation plan and coding-agent workflow. Then use the eight AI engineering domains as a year-long checklist. “Know” means you can explain the concept; “Build” means you have implemented it; “Operate” means you can test, monitor and debug it.</div>
+<nav>
+<a href="#sequence">Learning order</a><a href="#copilot">Copilot & Claude</a><a href="#llm">LLM</a><a href="#rag">RAG</a><a href="#agents">Agents</a><a href="#backend">Backend</a><a href="#design">System design</a><a href="#evals">Evals</a><a href="#security">Security</a><a href="#deployment">Deployment</a><a href="#projects">Projects</a><a href="#resources">Resources</a>
+</nav>
+
+<section id="sequence">
+<h2>1. Recommended learning order</h2>
+<div class="grid">
+<div class="card topic"><h3>Foundation first</h3><p>Software engineering, Git, tests, debugging, APIs, Python, TypeScript and AI coding assistants.</p><span class="tag">Immediate</span></div>
+<div class="card topic"><h3>LLM application basics</h3><p>Model APIs, prompts, context windows, structured outputs, tool calling and streaming.</p><span class="tag">Early</span></div>
+<div class="card topic"><h3>RAG</h3><p>Ingestion, chunking, embeddings, retrieval, reranking, citations and retrieval evaluation.</p><span class="tag">Core applied skill</span></div>
+<div class="card topic"><h3>Agent workflows</h3><p>Tools, state, control flow, persistence, human approval, LangGraph and MCP.</p><span class="tag">After LLM basics</span></div>
+<div class="card topic"><h3>Evaluation + security</h3><p>Golden datasets, regression tests, tracing, prompt injection, permissions and data boundaries.</p><span class="tag">Before production</span></div>
+<div class="card topic"><h3>Deployment + operations</h3><p>Docker, CI/CD, Kubernetes, secrets, observability, cost, latency and rollback.</p><span class="tag">Production capability</span></div>
+</div>
+<div class="callout"><b>Priority for your situation:</b> You already have frontend, TypeScript, Python/FastAPI, PostgreSQL and Azure/Kubernetes exposure. Do not restart those subjects from zero. Strengthen the gaps: AI coding workflow and code review, LLM fundamentals, RAG evaluation, agent state/orchestration, AI security and production operations.</div>
+</section>
+
+<section id="copilot">
+<h2>2. AI coding assistants: GitHub Copilot + Claude Code</h2>
+<p>These tools can inspect a repository, propose changes, edit files and run commands. Your job is to control scope, verify results and own the design.</p>
+<details open><summary>Core operating concepts</summary><div class="inside">
+<table><tr><th>Concept</th><th>Meaning</th><th>What to practise</th></tr>
+<tr><td>Model</td><td>The language model generating responses and selecting actions.</td><td>Understand that model quality does not guarantee correct code.</td></tr>
+<tr><td>Context</td><td>Prompt, conversation, selected files, repository instructions and tool results available to the model.</td><td>Provide relevant files and constraints; avoid dumping the whole repository.</td></tr>
+<tr><td>Prompt / task specification</td><td>Goal, constraints, acceptance criteria and expected output.</td><td>Describe behaviour, edge cases and tests—not just “build this”.</td></tr>
+<tr><td>Tool</td><td>An action such as reading a file, searching, editing or running a terminal command.</td><td>Inspect what the agent is allowed to execute.</td></tr>
+<tr><td>Agentic loop</td><td>Observe context → plan → call tool → inspect result → continue or stop.</td><td>Watch the agent's steps and interrupt wrong assumptions early.</td></tr>
+<tr><td>Permissions</td><td>Controls over file edits, shell commands, network and external integrations.</td><td>Use least privilege; approve consequential operations.</td></tr>
+<tr><td>Harness</td><td>The surrounding runtime: context management, tools, permissions, execution, verification and user controls.</td><td>Understand what the environment does beyond the model itself.</td></tr>
+<tr><td>Human-in-the-loop</td><td>A person reviews or approves a step before the agent proceeds.</td><td>Require approval before broad edits, destructive commands or external actions.</td></tr>
+</table></div></details>
+<details open><summary>GitHub Copilot concepts</summary><div class="inside">
+<ul>
+<li><b>Inline completion:</b> predicts code at the cursor; useful for small, local edits.</li>
+<li><b>Chat / Ask:</b> explain code, compare approaches, investigate errors; should not modify files unless the mode supports it.</li>
+<li><b>Edit mode:</b> controlled edits to selected files or a defined task.</li>
+<li><b>Agent mode:</b> can inspect multiple files, make edits, run commands and iterate.</li>
+<li><b>Plan mode:</b> clarify the task and produce an implementation plan before changes; availability and naming can vary by VS Code/Copilot version.</li>
+<li><b>Repository instructions:</b> <code>.github/copilot-instructions.md</code> for shared project guidance.</li>
+<li><b>Path-specific instructions:</b> files under <code>.github/instructions/</code> for rules that apply to selected paths.</li>
+<li><b>Custom agents:</b> role-specific configurations where supported, such as reviewer or test specialist.</li>
+<li><b>Prompt files:</b> reusable task prompts where enabled.</li>
+<li><b>Code review:</b> AI review of diffs or pull requests; findings are suggestions, not approvals.</li>
+<li><b>Context references:</b> attach files, folders, symbols, terminal output or source-control diffs where supported.</li>
+</ul></div></details>
+<details open><summary>Claude Code concepts</summary><div class="inside">
+<ul>
+<li><b>CLAUDE.md:</b> persistent project instructions and conventions; keep it concise and actionable.</li>
+<li><b>Rules:</b> additional instructions, often scoped to particular files or directories.</li>
+<li><b>Skills:</b> reusable task procedures and domain knowledge, commonly defined with a <code>SKILL.md</code>; can be invoked or selected when relevant.</li>
+<li><b>Tools:</b> built-in or connected actions such as reading, searching, editing and executing commands.</li>
+<li><b>Subagents:</b> specialised workers with separate context and defined responsibilities; useful for independent research or review.</li>
+<li><b>Hooks:</b> configured event-triggered automation, for example running a formatter after an edit or checks at defined lifecycle events.</li>
+<li><b>MCP client/server:</b> protocol-based connection between an AI application and external tools/resources.</li>
+<li><b>Plugins:</b> packages that can bundle extensions such as skills, hooks, agents and MCP configuration.</li>
+<li><b>Memory/context management:</b> how project guidance and conversation context are retained, loaded or compacted.</li>
+<li><b>Plan → implement → verify:</b> a disciplined workflow; do not let the agent jump straight into broad edits.</li>
+</ul><p><b>Do not confuse:</b> a tool is an action; a Skill is a procedure; a subagent is another specialised agent; a hook is event-triggered automation; MCP is an integration protocol; a plugin packages extensions; a harness is the wider execution environment.</p></div></details>
+<details open><summary>Reusable code-review prompt</summary><div class="inside"><pre>Act as a senior reviewer. Do not modify files.
+
+Review the current diff against the requirement.
+Check:
+1. Functional correctness and acceptance criteria
+2. Type safety and null/undefined handling
+3. State and data-flow correctness
+4. API contract and error/loading/empty states
+5. Tenant isolation, permissions and security
+6. Performance and unnecessary re-renders
+7. Regression risks and unrelated changes
+8. Missing tests and edge cases
+
+For each finding report:
+- Severity (critical/high/medium/low)
+- File and line
+- Concrete failure scenario
+- Why it is a defect
+- Minimal suggested fix
+
+Separate confirmed defects from questions or suggestions.
+Do not claim tests passed unless you executed them.</pre></div></details>
+</section>
+
+<section id="llm">
+<h2>3. LLM concepts</h2>
+<p>Understand how models process text, use context and return outputs. You do not need to train a transformer to build useful AI applications.</p>
+<details open><summary>LLM concept checklist — 20 concepts</summary><div class="inside checklist">
+<label><input type="checkbox"> <b>Tokenization:</b> text is split into tokens; token count affects context and cost.</label>
+<label><input type="checkbox"> <b>Transformer architecture:</b> neural architecture used by most modern LLMs.</label>
+<label><input type="checkbox"> <b>Self-attention:</b> mechanism that relates tokens to other tokens in context.</label>
+<label><input type="checkbox"> <b>Context window:</b> maximum input/output context a model can process in one request.</label>
+<label><input type="checkbox"> <b>KV cache:</b> stores attention keys and values to speed autoregressive generation.</label>
+<label><input type="checkbox"> <b>Temperature:</b> controls randomness/diversity in sampling; lower is generally more predictable.</label>
+<label><input type="checkbox"> <b>Top-p:</b> sampling from a probability-mass nucleus.</label>
+<label><input type="checkbox"> <b>System/developer/user prompts:</b> instruction layers and user input; exact hierarchy depends on provider.</label>
+<label><input type="checkbox"> <b>Few-shot prompting:</b> include examples of desired input/output behaviour.</label>
+<label><input type="checkbox"> <b>Reasoning models:</b> models tuned for multi-step problem solving; treat their outputs as fallible.</label>
+<label><input type="checkbox"> <b>Structured outputs:</b> constrain responses to a schema such as JSON.</label>
+<label><input type="checkbox"> <b>Prompt caching:</b> reuse eligible repeated prompt prefixes to reduce latency/cost.</label>
+<label><input type="checkbox"> <b>Token pricing:</b> understand input, output, cached-token and tool costs.</label>
+<label><input type="checkbox"> <b>Hallucinations:</b> plausible but unsupported or false model outputs.</label>
+<label><input type="checkbox"> <b>Multimodal inputs:</b> models process combinations of text, images, audio or video.</label>
+<label><input type="checkbox"> <b>Fine-tuning:</b> update model weights using task-specific examples.</label>
+<label><input type="checkbox"> <b>LoRA:</b> parameter-efficient fine-tuning using low-rank adapters.</label>
+<label><input type="checkbox"> <b>QLoRA:</b> LoRA fine-tuning with a quantized base model.</label>
+<label><input type="checkbox"> <b>Quantization:</b> reduce numerical precision to lower memory/compute needs, with trade-offs.</label>
+<label><input type="checkbox"> <b>Distillation:</b> train a smaller model to imitate a larger model or teacher behaviour.</label>
+</div></details>
+<h3>Practical LLM application skills</h3><div class="card"><ul><li>Call a model API securely from a backend.</li><li>Implement streaming responses (SSE where appropriate).</li><li>Validate structured responses with Pydantic or a TypeScript schema.</li><li>Handle timeouts, retries, rate limits and provider errors.</li><li>Measure tokens, latency and cost per request.</li><li>Compare hosted models and local/open-weight models based on task, privacy, quality and cost.</li></ul></div>
+</section>
+
+<section id="rag">
+<h2>4. Retrieval-Augmented Generation (RAG)</h2>
+<p>RAG retrieves relevant external information and supplies it to the model at answer time. It is often preferable to fine-tuning when the goal is to answer from changing private or domain-specific knowledge.</p>
+<details open><summary>RAG pipeline</summary><div class="inside">
+<p><b>Sources → parse/extract → clean → chunk → embed → index → retrieve → rerank → assemble context → generate answer with citations → evaluate.</b></p>
+<table><tr><th>Stage</th><th>Concepts to understand</th></tr>
+<tr><td>Ingestion</td><td>PDF/DOCX/HTML parsing, OCR, metadata extraction, deduplication, incremental updates and document versioning.</td></tr>
+<tr><td>Chunking</td><td>Fixed-size, recursive, semantic, sentence/window, parent-child and structure-aware chunking; chunk size and overlap trade-offs.</td></tr>
+<tr><td>Embeddings</td><td>Vector representations, embedding models, dimensions, normalization and cosine/dot-product similarity.</td></tr>
+<tr><td>Indexing</td><td>Vector indexes, HNSW, IVF, metadata filters and pgvector/Qdrant/Chroma.</td></tr>
+<tr><td>Retrieval</td><td>Semantic vector search, keyword search (BM25), metadata filtering, query rewriting and multi-query retrieval.</td></tr>
+<tr><td>Ranking</td><td>Top-k, similarity thresholds, cross-encoder reranking and relevance ordering.</td></tr>
+<tr><td>Generation</td><td>Context assembly, prompt grounding, citations, refusal when evidence is missing and answer formatting.</td></tr>
+<tr><td>Operations</td><td>Freshness, access control, tenant isolation, caching, latency, observability and re-indexing.</td></tr>
+</table></div></details>
+<details open><summary>10 RAG approaches from your screenshot</summary><div class="inside">
+<table><tr><th>Approach</th><th>What it means</th><th>When useful</th></tr>
+<tr><td>1. Semantic RAG</td><td>Retrieve by embedding similarity.</td><td>Meaning-based questions and natural-language search.</td></tr>
+<tr><td>2. Hybrid RAG</td><td>Combine semantic retrieval with lexical search such as BM25.</td><td>Queries containing names, IDs, exact terms and concepts.</td></tr>
+<tr><td>3. Graph RAG</td><td>Use entities and relationships in a graph to support retrieval and multi-hop reasoning.</td><td>Questions about relationships across entities or documents.</td></tr>
+<tr><td>4. Hierarchical RAG</td><td>Retrieve across levels, such as summaries, sections and detailed chunks.</td><td>Large document collections and broad-to-specific questions.</td></tr>
+<tr><td>5. Multimodal RAG</td><td>Retrieve from text plus images, tables, audio or other modalities.</td><td>Documents where meaning is carried by diagrams, scans or media.</td></tr>
+<tr><td>6. Agentic RAG</td><td>An agent plans or iterates retrieval, potentially using multiple tools/queries.</td><td>Complex questions needing adaptive research; adds complexity and latency.</td></tr>
+<tr><td>7. Corrective RAG</td><td>Assess retrieved evidence and trigger correction, alternate retrieval or fallback when weak.</td><td>When retrieval quality is variable and wrong context is costly.</td></tr>
+<tr><td>8. Self-RAG</td><td>Model uses reflection/critique signals to decide when retrieval is needed and assess support.</td><td>Research-oriented pipelines where evidence checking matters.</td></tr>
+<tr><td>9. Adaptive RAG</td><td>Choose retrieval strategy based on query complexity or confidence.</td><td>Mixed workloads ranging from simple to complex questions.</td></tr>
+<tr><td>10. RAFT</td><td>Retrieval-Augmented Fine-Tuning: train a model to answer using relevant retrieved documents and ignore distractors.</td><td>Specialised domain adaptation; advanced and data-intensive.</td></tr>
+</table></div></details>
+<details open><summary>RAG advanced concepts from your screenshot</summary><div class="inside checklist">
+<label><input type="checkbox"> <b>Cosine similarity:</b> compare vector direction as a similarity measure.</label>
+<label><input type="checkbox"> <b>HNSW indexes:</b> approximate nearest-neighbour graph indexes for fast vector search.</label>
+<label><input type="checkbox"> <b>Metadata filtering:</b> constrain retrieval by tenant, permissions, source, date or document type.</label>
+<label><input type="checkbox"> <b>BM25:</b> lexical relevance scoring based on term frequency and inverse document frequency.</label>
+<label><input type="checkbox"> <b>Hybrid search:</b> combine lexical and vector rankings, often with reciprocal-rank fusion.</label>
+<label><input type="checkbox"> <b>Reranking:</b> score retrieved candidates with a stronger relevance model.</label>
+<label><input type="checkbox"> <b>Query rewriting:</b> transform vague or conversational questions into retrieval-friendly queries.</label>
+<label><input type="checkbox"> <b>HyDE:</b> generate a hypothetical answer/document to improve embedding-based retrieval.</label>
+<label><input type="checkbox"> <b>Contextual retrieval:</b> enrich chunks with document/section context before indexing or retrieval.</label>
+<label><input type="checkbox"> <b>Parent-child chunking:</b> retrieve small child chunks but supply larger parent context.</label>
+<label><input type="checkbox"> <b>Document parsing:</b> preserve headings, tables, layout and page metadata.</label>
+<label><input type="checkbox"> <b>Citations:</b> link claims to source passages/pages and verify citation correctness.</label>
+<label><input type="checkbox"> <b>Recall@k:</b> proportion of relevant items found in the top k results.</label>
+<label><input type="checkbox"> <b>MRR:</b> mean reciprocal rank of the first relevant result.</label>
+<label><input type="checkbox"> <b>nDCG:</b> ranking metric that accounts for graded relevance and position.</label>
+</div></details>
+</section>
+
+<section id="agents">
+<h2>5. AI agents and orchestration</h2>
+<p>An agent uses a model and tools in a control loop to pursue a goal. Prefer deterministic workflows when the steps are known; use agentic decisions where uncertainty or adaptation genuinely helps.</p>
+<details open><summary>Agent concepts from your screenshot</summary><div class="inside checklist">
+<label><input type="checkbox"> <b>Tool calling:</b> model requests a structured function/tool invocation; application executes it and returns the result.</label>
+<label><input type="checkbox"> <b>Agent loop:</b> observe → decide → act → inspect result → continue/stop.</label>
+<label><input type="checkbox"> <b>ReAct pattern:</b> interleave reasoning-oriented decisions with actions and observations.</label>
+<label><input type="checkbox"> <b>Planning:</b> decompose a goal into steps, dependencies and completion criteria.</label>
+<label><input type="checkbox"> <b>Reflection:</b> inspect output or progress and decide whether correction is needed.</label>
+<label><input type="checkbox"> <b>Short-term memory:</b> current conversation/task state.</label>
+<label><input type="checkbox"> <b>Long-term memory:</b> durable information persisted across sessions with governance and retrieval.</label>
+<label><input type="checkbox"> <b>MCP servers:</b> expose tools/resources/prompts to compatible clients through the Model Context Protocol.</label>
+<label><input type="checkbox"> <b>MCP clients:</b> connect to MCP servers and present capabilities to the model/application.</label>
+<label><input type="checkbox"> <b>Agent Skills:</b> reusable instructions and resources that teach an agent how to perform a task.</label>
+<label><input type="checkbox"> <b>Multi-agent handoff:</b> transfer a task or control to another agent.</label>
+<label><input type="checkbox"> <b>Orchestrator-worker:</b> a coordinator delegates bounded tasks to specialist workers and combines results.</label>
+<label><input type="checkbox"> <b>LangGraph:</b> stateful graph-based orchestration with nodes, edges, state, persistence and human intervention.</label>
+<label><input type="checkbox"> <b>OpenAI Agents SDK:</b> framework for agent workflows, tools, handoffs and tracing.</label>
+<label><input type="checkbox"> <b>State and checkpoints:</b> persist workflow state so execution can resume or be inspected.</label>
+<label><input type="checkbox"> <b>Human-in-the-loop:</b> request review/approval before sensitive or consequential actions.</label>
+<label><input type="checkbox"> <b>Context engineering:</b> deliberately select and structure the information supplied to a model.</label>
+<label><input type="checkbox"> <b>Context compaction:</b> summarise/prune old context while preserving task-critical information.</label>
+<label><input type="checkbox"> <b>Stop conditions:</b> explicit completion, iteration, budget, timeout and safety limits.</label>
+<label><input type="checkbox"> <b>A2A protocol:</b> Agent-to-Agent interoperability protocol for discovering and communicating with remote agents.</label>
+</div></details>
+<h3>Orchestration patterns to recognise</h3><div class="card"><ul><li><b>Sequential:</b> step A then B then C.</li><li><b>Parallel:</b> independent workers run at the same time.</li><li><b>Router:</b> classify the request and route to a specialist.</li><li><b>Supervisor:</b> coordinator delegates and checks work.</li><li><b>Evaluator-optimizer:</b> generate, evaluate and revise within bounded attempts.</li><li><b>Human approval:</b> pause before sending, deleting, purchasing or changing important data.</li></ul><p><b>Design rule:</b> Start with one agent and explicit tools. Add multi-agent coordination only when separate roles or parallelism provide measurable value.</p></div>
+</section>
+
+<section id="backend">
+<h2>6. Backend engineering concepts</h2>
+<p>These are the backend topics shown in your screenshot. For AI applications, reliable APIs, data handling and asynchronous work matter as much as the model.</p>
+<details open><summary>Backend checklist — 20 concepts</summary><div class="inside checklist">
+<label><input type="checkbox"> <b>REST APIs:</b> resource-oriented HTTP interfaces, methods, status codes and contracts.</label>
+<label><input type="checkbox"> <b>HTTP and status codes:</b> request/response semantics; understand 2xx, 3xx, 4xx and 5xx.</label>
+<label><input type="checkbox"> <b>Async/await:</b> concurrency model for non-blocking I/O; understand cancellation and exception propagation.</label>
+<label><input type="checkbox"> <b>Server-Sent Events (SSE):</b> server-to-client event stream, useful for streaming model output.</label>
+<label><input type="checkbox"> <b>WebSockets:</b> bidirectional persistent communication.</label>
+<label><input type="checkbox"> <b>JWT authentication:</b> signed claims-based token format; validate issuer, audience, expiry and signature.</label>
+<label><input type="checkbox"> <b>OAuth 2.0:</b> delegated authorization framework; distinguish authentication from authorization.</label>
+<label><input type="checkbox"> <b>SQL vs NoSQL:</b> relational querying/constraints versus different document, key-value or wide-column models.</label>
+<label><input type="checkbox"> <b>Database indexing:</b> accelerate reads with write/storage trade-offs; understand query plans.</label>
+<label><input type="checkbox"> <b>Transactions and ACID:</b> atomicity, consistency, isolation and durability.</label>
+<label><input type="checkbox"> <b>Redis caching:</b> in-memory data store for cache, rate limits, ephemeral state and coordination.</label>
+<label><input type="checkbox"> <b>Message queues:</b> decouple producers and consumers for asynchronous work.</label>
+<label><input type="checkbox"> <b>Background jobs:</b> long-running work outside request/response lifecycle.</label>
+<label><input type="checkbox"> <b>Rate limiting:</b> protect services and enforce quotas.</label>
+<label><input type="checkbox"> <b>Idempotency keys:</b> prevent duplicate effects when clients retry operations.</label>
+<label><input type="checkbox"> <b>Retries with backoff:</b> retry transient failures with limits, exponential delay and jitter.</label>
+<label><input type="checkbox"> <b>File uploads to object storage:</b> secure upload/download, size/type checks, signed URLs and lifecycle.</label>
+<label><input type="checkbox"> <b>Pagination:</b> offset vs cursor pagination and stable ordering.</label>
+<label><input type="checkbox"> <b>Pydantic validation:</b> validate and serialise Python data at API boundaries.</label>
+<label><input type="checkbox"> <b>Logging and monitoring:</b> structured logs, correlation IDs, metrics and traces.</label>
+</div></details>
+</section>
+
+<section id="design">
+<h2>7. AI system design and performance</h2>
+<p>System design turns a successful prototype into a reliable, secure and economical service.</p>
+<details open><summary>AI system design checklist — 20 concepts</summary><div class="inside checklist">
+<label><input type="checkbox"> <b>Model routing:</b> choose a model based on task, quality, latency, privacy and cost.</label>
+<label><input type="checkbox"> <b>Model fallbacks:</b> route to an alternative when a provider/model fails, with compatible output handling.</label>
+<label><input type="checkbox"> <b>Semantic caching:</b> reuse answers for sufficiently similar requests; guard against permission/data leakage.</label>
+<label><input type="checkbox"> <b>Prefix/prompt caching:</b> reuse repeated prompt prefixes where provider support allows.</label>
+<label><input type="checkbox"> <b>Token budgets:</b> cap input/output/context to control cost and latency.</label>
+<label><input type="checkbox"> <b>Streaming responses:</b> send partial output as generated to improve perceived responsiveness.</label>
+<label><input type="checkbox"> <b>Time to first token (TTFT):</b> time until the first generated token is delivered.</label>
+<label><input type="checkbox"> <b>Throughput vs latency:</b> requests/tokens processed per time versus time for an individual request.</label>
+<label><input type="checkbox"> <b>Inference serving with vLLM:</b> serve open models with optimisations for throughput and memory.</label>
+<label><input type="checkbox"> <b>Continuous batching:</b> dynamically batch incoming generation requests.</label>
+<label><input type="checkbox"> <b>PagedAttention:</b> manage KV-cache memory in blocks to improve serving efficiency.</label>
+<label><input type="checkbox"> <b>Speculative decoding:</b> use a smaller draft model to accelerate generation from a larger model.</label>
+<label><input type="checkbox"> <b>GPU vs API cost:</b> compare infrastructure utilisation and operations with per-token hosted inference.</label>
+<label><input type="checkbox"> <b>Batch inference:</b> process many inputs asynchronously when real-time response is unnecessary.</label>
+<label><input type="checkbox"> <b>Async job pipelines:</b> queues, workers, retries, progress tracking and result persistence.</label>
+<label><input type="checkbox"> <b>Provider rate limits:</b> quotas, concurrency, token-per-minute and request-per-minute limits.</label>
+<label><input type="checkbox"> <b>Multi-tenant design:</b> isolate tenant data, credentials, retrieval, logs and usage limits.</label>
+<label><input type="checkbox"> <b>RAG vs fine-tuning:</b> retrieval adds current external knowledge; fine-tuning changes model behaviour/weights.</label>
+<label><input type="checkbox"> <b>Context window management:</b> prioritise relevant context and control truncation.</label>
+<label><input type="checkbox"> <b>Cost optimisation:</b> smaller models, caching, retrieval quality, token limits, batching and routing.</label>
+</div></details>
+</section>
+
+<section id="evals">
+<h2>8. LLM evaluation and observability</h2>
+<p>Evaluation answers “is it good?” Observability helps explain “what happened?” Use both. A demo that works once is not evidence of production quality.</p>
+<details open><summary>Evaluation concepts — 20 concepts</summary><div class="inside checklist">
+<label><input type="checkbox"> <b>Golden datasets:</b> curated representative questions, inputs and expected outcomes.</label>
+<label><input type="checkbox"> <b>Error analysis:</b> classify failures and identify root causes, not just aggregate scores.</label>
+<label><input type="checkbox"> <b>LLM-as-a-judge:</b> use a model to score outputs against a rubric; validate judge reliability.</label>
+<label><input type="checkbox"> <b>Pairwise comparison:</b> compare two outputs and select the better one under a defined criterion.</label>
+<label><input type="checkbox"> <b>Rubric scoring:</b> explicit scoring dimensions and anchors.</label>
+<label><input type="checkbox"> <b>Faithfulness:</b> whether claims are supported by supplied evidence.</label>
+<label><input type="checkbox"> <b>Answer relevance:</b> whether the response addresses the question.</label>
+<label><input type="checkbox"> <b>Context precision:</b> proportion of retrieved context that is relevant.</label>
+<label><input type="checkbox"> <b>Tool-call accuracy:</b> whether the right tool and arguments were selected and executed correctly.</label>
+<label><input type="checkbox"> <b>Trajectory evaluation:</b> assess the agent's intermediate steps and tool-use path.</label>
+<label><input type="checkbox"> <b>Regression evaluations in CI:</b> rerun a test suite when prompts, models or code change.</label>
+<label><input type="checkbox"> <b>A/B testing prompts:</b> compare prompt versions on representative traffic or datasets.</label>
+<label><input type="checkbox"> <b>Human labelling:</b> expert review of outputs and failure categories.</label>
+<label><input type="checkbox"> <b>Synthetic test data:</b> generated test cases; review for realism and coverage.</label>
+<label><input type="checkbox"> <b>Tracing:</b> follow one request through retrieval, model calls, tools and services.</label>
+<label><input type="checkbox"> <b>Langfuse:</b> open-source LLM observability/evaluation platform.</label>
+<label><input type="checkbox"> <b>OpenTelemetry:</b> standardised traces, metrics and logs for distributed systems.</label>
+<label><input type="checkbox"> <b>p95 latency:</b> latency below which 95% of measured requests complete.</label>
+<label><input type="checkbox"> <b>Cost per request:</b> model, retrieval, compute and infrastructure costs attributable to a request.</label>
+<label><input type="checkbox"> <b>User feedback loops:</b> capture feedback, triage it and feed validated cases into evaluation.</label>
+</div></details>
+<p><b>Starter evaluation set:</b> create 30–50 realistic questions; include answerable, unanswerable, ambiguous, permission-restricted and adversarial cases. Record expected evidence, not only expected wording.</p>
+</section>
+
+<section id="security">
+<h2>9. AI security</h2>
+<p>AI security includes ordinary application security plus risks created by untrusted model inputs, retrieved content, tool use and probabilistic outputs.</p>
+<details open><summary>Security checklist — 20 concepts</summary><div class="inside checklist">
+<label><input type="checkbox"> <b>Direct prompt injection:</b> malicious instructions in user input attempt to override intended behaviour.</label>
+<label><input type="checkbox"> <b>Indirect prompt injection:</b> malicious instructions embedded in documents, websites or retrieved content.</label>
+<label><input type="checkbox"> <b>Jailbreaks:</b> attempts to bypass model safeguards or intended constraints.</label>
+<label><input type="checkbox"> <b>OWASP LLM Top 10:</b> learn common LLM application risk categories and mitigations.</label>
+<label><input type="checkbox"> <b>Input guardrails:</b> validate, constrain and classify untrusted inputs.</label>
+<label><input type="checkbox"> <b>Output validation:</b> validate schemas, permissions and business rules before acting on model output.</label>
+<label><input type="checkbox"> <b>PII redaction:</b> detect and protect personally identifiable information.</label>
+<label><input type="checkbox"> <b>Data leakage:</b> prevent cross-user, cross-tenant or secret disclosure.</label>
+<label><input type="checkbox"> <b>Least-privilege tools:</b> expose only the minimum actions/data required.</label>
+<label><input type="checkbox"> <b>Tool sandboxing:</b> isolate risky code execution and file/network access.</label>
+<label><input type="checkbox"> <b>Secrets management:</b> store credentials in approved secret stores, not prompts or source code.</label>
+<label><input type="checkbox"> <b>API key rotation:</b> rotate, scope and revoke credentials safely.</label>
+<label><input type="checkbox"> <b>Agent authorisation:</b> enforce user permissions server-side for every tool action.</label>
+<label><input type="checkbox"> <b>Human approval:</b> require confirmation for high-impact or irreversible actions.</label>
+<label><input type="checkbox"> <b>Content moderation:</b> apply domain-appropriate input/output safety checks.</label>
+<label><input type="checkbox"> <b>Data poisoning:</b> prevent malicious or corrupted data from contaminating training or retrieval sources.</label>
+<label><input type="checkbox"> <b>RAG access control:</b> filter documents using trusted identity and tenant permissions before generation.</label>
+<label><input type="checkbox"> <b>MCP server trust:</b> verify server identity, capabilities, provenance and permission scope.</label>
+<label><input type="checkbox"> <b>Audit logging:</b> record who initiated actions, which tools ran and what changed, without leaking secrets.</label>
+<label><input type="checkbox"> <b>Red teaming:</b> systematically probe the system with adversarial and misuse scenarios.</label>
+</div></details>
+<div class="callout"><b>Non-negotiable:</b> Never rely on a model prompt as the security boundary. Enforce authorisation, tenant isolation, input validation and tool permissions in application code.</div>
+</section>
+
+<section id="deployment">
+<h2>10. Deployment and operations</h2>
+<p>Learn to ship AI applications as reliable services. Your existing Docker, Kubernetes and Azure experience gives you a head start.</p>
+<details open><summary>Deployment checklist — 20 concepts</summary><div class="inside checklist">
+<label><input type="checkbox"> <b>Docker:</b> build reproducible container images.</label>
+<label><input type="checkbox"> <b>Docker Compose:</b> run multi-service local development environments.</label>
+<label><input type="checkbox"> <b>Kubernetes basics:</b> Pods, Deployments, Services, ConfigMaps, Secrets, probes and resource limits.</label>
+<label><input type="checkbox"> <b>CI/CD pipelines:</b> automate build, test, scan, publish and deploy.</label>
+<label><input type="checkbox"> <b>GitHub Actions:</b> workflow automation for repositories.</label>
+<label><input type="checkbox"> <b>Evaluation gates in CI:</b> block releases when quality or safety regression thresholds fail.</label>
+<label><input type="checkbox"> <b>Environment configuration:</b> separate dev/test/staging/prod settings and validate configuration.</label>
+<label><input type="checkbox"> <b>Infrastructure as Code:</b> provision reproducible infrastructure with tools such as Terraform or Pulumi.</label>
+<label><input type="checkbox"> <b>Serverless functions:</b> event-driven execution without managing servers directly.</label>
+<label><input type="checkbox"> <b>GPU instances:</b> provision accelerator capacity for model inference/training.</label>
+<label><input type="checkbox"> <b>Ollama:</b> run supported open models locally for experimentation and selected workloads.</label>
+<label><input type="checkbox"> <b>Autoscaling:</b> adjust capacity based on workload signals.</label>
+<label><input type="checkbox"> <b>Load balancing:</b> distribute requests across healthy instances.</label>
+<label><input type="checkbox"> <b>Canary releases:</b> expose a new version to a small traffic share before wider rollout.</label>
+<label><input type="checkbox"> <b>Feature flags:</b> control feature availability without redeploying.</label>
+<label><input type="checkbox"> <b>Prompt versioning:</b> track prompt changes and associate them with evaluation results.</label>
+<label><input type="checkbox"> <b>Model versioning:</b> record model/provider/version and relevant inference settings.</label>
+<label><input type="checkbox"> <b>Health checks:</b> distinguish liveness, readiness and dependency health.</label>
+<label><input type="checkbox"> <b>Alerts and dashboards:</b> monitor errors, latency, throughput, saturation, quality and cost.</label>
+<label><input type="checkbox"> <b>Rollbacks:</b> restore a known-good application, prompt or model configuration.</label>
+</div></details>
+</section>
+
+<section id="projects">
+<h2>11. Projects that connect the concepts</h2>
+<div class="card"><h3>Project A — Enterprise document assistant</h3><p><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">Evaluation</span><span class="tag">Security</span></p><ul><li>Upload and parse PDFs.</li><li>Chunk, embed and index in PostgreSQL/pgvector.</li><li>Retrieve with metadata filters and hybrid search.</li><li>Generate grounded answers with page citations.</li><li>Evaluate retrieval recall, faithfulness and answer relevance.</li><li>Enforce user/tenant document permissions.</li></ul></div>
+<div class="card"><h3>Project B — Stateful support workflow agent</h3><p><span class="tag">Agents</span><span class="tag">LangGraph</span><span class="tag">MCP</span></p><ul><li>Classify a support request.</li><li>Retrieve relevant knowledge.</li><li>Call a read-only ticket/customer tool.</li><li>Prepare a suggested action.</li><li>Pause for human approval before any write action.</li><li>Persist state and trace each tool call.</li></ul></div>
+<div class="card"><h3>Project C — Production-ready AI service</h3><p><span class="tag">Backend</span><span class="tag">Deployment</span><span class="tag">LLMOps</span></p><ul><li>FastAPI service with structured validation and streaming.</li><li>Redis/background worker for long-running jobs.</li><li>Docker Compose for local development.</li><li>CI tests plus evaluation gates.</li><li>Deploy to Kubernetes with secrets, probes and resource limits.</li><li>Monitor p95 latency, error rate, token usage and cost/request.</li></ul></div>
+<div class="card"><h3>Project D — AI coding workflow kit</h3><p><span class="tag">Copilot</span><span class="tag">Claude Code</span><span class="tag">Engineering productivity</span></p><ul><li>Repository instructions and coding conventions.</li><li>Reusable debug and code-review Skills/prompts.</li><li>Read-only reviewer role/subagent.</li><li>Automated lint/test hook where appropriate.</li><li>Small-diff implementation and human approval process.</li><li>Documented workflow for plan, implement, review and verify.</li></ul></div>
+</section>
+
+<section id="sequence2">
+<h2>12. Ten-day immediate foundation sprint</h2>
+<p>This is the short-term plan to become more effective with Copilot and Claude Code. It is not a promise to master all AI engineering domains in ten days.</p>
+<div class="card checklist">
+<div class="progress"><div class="bar" id="progressBar"></div></div><p class="small muted" id="progressText">0 of 10 days completed</p>
+<label><input type="checkbox" class="day"> <b>Day 1:</b> Copilot basics — inline completion, Chat, context references. Deliverable: explain an existing React feature.</label>
+<label><input type="checkbox" class="day"> <b>Day 2:</b> Ask/Edit/Agent/Plan workflows. Deliverable: a plan for a small feature before any code changes.</label>
+<label><input type="checkbox" class="day"> <b>Day 3:</b> Repository instructions and prompt/context design. Deliverable: draft Copilot instructions.</label>
+<label><input type="checkbox" class="day"> <b>Day 4:</b> Review diffs, run tests, check types and regressions. Deliverable: review an AI-generated change without editing it.</label>
+<label><input type="checkbox" class="day"> <b>Day 5:</b> Claude Code basics, tools, permissions and agent loop. Deliverable: inspect a sandbox repository.</label>
+<label><input type="checkbox" class="day"> <b>Day 6:</b> CLAUDE.md, memory and rules. Deliverable: concise project instructions.</label>
+<label><input type="checkbox" class="day"> <b>Day 7:</b> Skills and subagents. Deliverable: reusable code-review Skill or reviewer configuration.</label>
+<label><input type="checkbox" class="day"> <b>Day 8:</b> MCP, hooks and plugins. Deliverable: explain the difference and try one safe integration/automation.</label>
+<label><input type="checkbox" class="day"> <b>Day 9:</b> Harness, permissions, context and verification. Deliverable: documented controlled workflow.</label>
+<label><input type="checkbox" class="day"> <b>Day 10:</b> End-to-end feature. Deliverable: implement, review, test, debug and explain a feature independently.</label>
+</div>
+</section>
+
+<section id="resources">
+<h2>13. Curated learning resources</h2>
+<p>Prefer official documentation for fast-changing tools. Course catalogues change; check course availability and version before starting.</p>
+<div class="card"><h3>AI coding assistants</h3><ul>
+<li><a href="https://code.visualstudio.com/docs/copilot/overview" target="_blank" rel="noopener">GitHub Copilot in VS Code</a></li>
+<li><a href="https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode" target="_blank" rel="noopener">Copilot Agent mode</a></li>
+<li><a href="https://code.visualstudio.com/docs/copilot/customization/custom-instructions" target="_blank" rel="noopener">Copilot custom instructions</a></li>
+<li><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code documentation</a></li>
+<li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code memory / CLAUDE.md</a></li>
+<li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code Skills</a></li>
+<li><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Claude Code subagents</a></li>
+<li><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Claude Code hooks</a></li>
+<li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code MCP</a></li>
+</ul></div>
+<div class="card"><h3>LLMs, RAG and agents</h3><ul>
+<li><a href="https://platform.openai.com/docs/" target="_blank" rel="noopener">OpenAI API documentation</a></li>
+<li><a href="https://docs.langchain.com/" target="_blank" rel="noopener">LangChain documentation</a></li>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">LangGraph documentation</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">Model Context Protocol introduction</a></li>
+<li><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Hugging Face courses</a></li>
+<li><a href="https://docs.ragas.io/" target="_blank" rel="noopener">Ragas evaluation</a></li>
+<li><a href="https://phoenix.arize.com/" target="_blank" rel="noopener">Arize Phoenix</a></li>
+<li><a href="https://langfuse.com/docs" target="_blank" rel="noopener">Langfuse documentation</a></li>
+</ul></div>
+<div class="card"><h3>Backend, security and deployment</h3><ul>
+<li><a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">FastAPI tutorial</a></li>
+<li><a href="https://docs.pydantic.dev/latest/" target="_blank" rel="noopener">Pydantic documentation</a></li>
+<li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">PostgreSQL documentation</a></li>
+<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector</a></li>
+<li><a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Docker getting started</a></li>
+<li><a href="https://kubernetes.io/docs/tutorials/" target="_blank" rel="noopener">Kubernetes tutorials</a></li>
+<li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for LLM applications</a></li>
+<li><a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener">OpenTelemetry documentation</a></li>
+</ul></div>
+<div class="card"><h3>Courses mentioned in your reference roadmap</h3><ol><li>Andrej Karpathy — Zero to Hero (neural networks / deep learning foundations).</li><li>Microsoft — AI Agents learning resources.</li><li>Carnegie Mellon — AI agent material (select a specific course/resource before committing).</li><li>LangChain — RAG tutorials and documentation.</li><li>Hugging Face — MCP and model ecosystem learning.</li><li>Ham(el) Husain — AI evaluation material (verify the exact course/resource title).</li><li>LLM Zoomcamp — practical LLM application engineering.</li></ol><p class="muted small">The screenshot names these resources but does not provide exact course URLs or editions. Search the official provider sites for the current versions rather than relying on guessed course links.</p></div>
+</section>
+
+<footer>
+<p><b>Scope note:</b> This handbook consolidates the concepts visible in the uploaded screenshots: LLM, RAG, AI agents, backend, AI system design, evaluations, AI security and deployment; the ten RAG approaches; and Copilot/Claude Code foundations discussed in this conversation. Definitions are concise working explanations, not exhaustive academic treatments.</p>
+<p><b>Learning principle:</b> For each concept, move from “I have heard of it” → “I can explain it” → “I can build it” → “I can test and operate it”. Do not treat a checked box as mastery unless you can demonstrate it.</p>
+</footer>
+</main>
+<script>
+const checks=[...document.querySelectorAll('.day')],bar=document.getElementById('progressBar'),txt=document.getElementById('progressText');
+function update(){const n=checks.filter(x=>x.checked).length;bar.style.width=(n/checks.length*100)+'%';txt.textContent=n+' of '+checks.length+' days completed';}
+checks.forEach(x=>x.addEventListener('change',update));update();
+</script>
+</body></html>
